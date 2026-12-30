@@ -20,13 +20,18 @@ if ($Reset) {
     $arquivos = "init-db.sql", "schema-catalogo-servicos.sql", "data-catalogo-servicos.sql", "schema-chamados.sql", "data-chamados.sql"
 }
 
+$porta = 3306
+if ($env:DB_PORT) {
+    $porta = $env:DB_PORT
+}
+
 $senha = Read-Host "Senha do usuário root do MariaDB" -AsSecureString
 $env:MYSQL_PWD = (New-Object System.Net.NetworkCredential("", $senha)).Password
 Push-Location $raiz
 
 foreach ($arquivo in $arquivos) {
     Write-Host "Executando $arquivo..." -ForegroundColor Cyan
-    & $cliente -u root --default-character-set=utf8mb4 -e "source scripts/$arquivo"
+    & $cliente -u root -P $porta --default-character-set=utf8mb4 -e "source scripts/$arquivo"
     if ($LASTEXITCODE -ne 0) {
         break
     }
