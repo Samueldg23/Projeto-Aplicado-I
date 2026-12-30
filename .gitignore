@@ -1,0 +1,12 @@
+target/
+logs/
+venv/
+.idea/
+.vscode/
+.github/
+*.iml
+*.jar
+*.class
+*.log
+HELP.md
+application-local.properties
